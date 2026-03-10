@@ -137,3 +137,12 @@ Desktop.ini
 *~
 *.tmp
 *.temp
+
+##################################################
+# ===== ML / BERT Service =====
+##################################################
+
+# Large model weights and caches (kept locally or in object storage)
+bert-service/BERT/
+bert-service/__pycache__/
+bert-service/.venv/

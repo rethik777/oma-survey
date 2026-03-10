@@ -3,6 +3,7 @@ package com.example.OMA.Config;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.boot.CommandLineRunner;
+import org.springframework.context.annotation.DependsOn;
 import org.springframework.stereotype.Component;
 
 import com.example.OMA.Service.CategoryService;
@@ -16,6 +17,7 @@ import com.example.OMA.Service.CategoryService;
  * - Predictable response times from first request
  */
 @Component
+@DependsOn("flywayInitializer")
 public class CacheWarmer implements CommandLineRunner {
     private static final Logger logger = LoggerFactory.getLogger(CacheWarmer.class);
     

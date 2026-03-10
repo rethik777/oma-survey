@@ -107,7 +107,7 @@ public class SecurityConfig {
                 )
                 .frameOptions(frameOptions -> frameOptions.deny())
                 .contentSecurityPolicy(csp -> csp
-                    .policyDirectives("default-src 'self'; script-src 'self' https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/; frame-src https://www.google.com/recaptcha/; connect-src 'self'; style-src 'self' 'unsafe-inline'")
+                    .policyDirectives("default-src 'self'; script-src 'self' https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/; frame-src https://www.google.com/recaptcha/; connect-src 'self' https://www.google.com/recaptcha/; style-src 'self' 'unsafe-inline'")
                 )
             )
             // Stateless JWT authentication
@@ -116,6 +116,8 @@ public class SecurityConfig {
             )
             .addFilterBefore(jwtAuthenticationFilter(), UsernamePasswordAuthenticationFilter.class)
             .authorizeHttpRequests(auth -> auth
+                // Allow CORS preflight requests through
+                .requestMatchers(org.springframework.http.HttpMethod.OPTIONS, "/**").permitAll()
                 // Protected endpoints - require authentication
                 .requestMatchers("/api/survey/survey_score").authenticated()
                 .requestMatchers("/api/survey/test-auth").authenticated()
