@@ -61,3 +61,10 @@ Desktop.ini
 *.tmp
 *.temp
 .cache/
+
+# Filled-in AWS deployment config (contains account IDs, ARNs, bucket names).
+# The *.template.json files are committed; the resolved copies are not.
+aws/dist-config.json
+aws/bucket-policy.json
+aws/change.json
+aws/*.local.json
